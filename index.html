@@ -38,4 +38,29 @@ function openPrivacy(){modal.classList.add('open')}function closePrivacy(){modal
 $('savePrivacy').onclick=()=>{const prefs={privateAccount:$('privateAccount').checked,hideFollowers:$('hideFollowers').checked,hideFollowing:$('hideFollowing').checked,followersPosts:$('followersPosts').checked,followersStories:$('followersStories').checked,messagesOnly:$('messagesOnly').checked};localStorage.setItem('kyproPrivacyPreview',JSON.stringify(prefs));notice('Preferências salvas nesta prévia.');closePrivacy()};
 $('publish').onclick=()=>{const v=$('postInput').value.trim();if(!v){$('postInput').focus();notice('Escreva algo antes de publicar.');return}const card=document.createElement('article');card.className='post';const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="mini">K</div><div class="who"><div class="name">Seu perfil</div><div class="handle">@seuusuario · agora</div></div>';const p=document.createElement('p');p.textContent=v;const actions=document.createElement('div');actions.className='actions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button>◯ 0 comentários</button><button>↗ Compartilhar</button>';card.append(head,p,actions);$('feed').prepend(card);$('postInput').value='';notice('Adicionado ao feed de demonstração.')};
 $('createNav').onclick=()=>$('postInput').focus();$('mobileCreate').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});$('postInput').focus()};$('profileNav').onclick=()=>notice('Perfil será ativado com o cadastro.');document.addEventListener('click',e=>{const b=e.target.closest('.like');if(!b)return;const n=b.querySelector('b'),liked=b.classList.toggle('liked');n.textContent=Number(n.textContent)+(liked?1:-1);b.firstChild.textContent=liked?'♥ ':'♡ '});
-</script></body></html>
+</script>
+<!-- Central de mensagens e seguidores: prévia local até configurar Supabase. -->
+<section id="kyproMessages" style="display:none;position:fixed;inset:0;z-index:20;background:#080b09;padding:18px;overflow:auto">
+ <div style="max-width:900px;margin:auto">
+  <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div><div style="color:#a5ff38;font-weight:900;letter-spacing:1px">KYPRO / DIRECT</div><h2 style="margin:5px 0">Mensagens</h2></div><button id="closeMessages" class="btnicon">×</button></header>
+  <div style="display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:12px;min-height:65vh">
+   <div class="box" style="margin:0"><h3>Conversas</h3><input id="chatSearch" class="search" placeholder="Buscar conversa"><div id="chatContacts">
+    <button class="person chatPick" data-chat="Marina Costa" style="width:100%;border:0;background:none;color:inherit;text-align:left"><div class="mini">M</div><div class="who"><div class="name">Marina Costa</div><div class="handle">Oi! Tudo bem?</div></div></button>
+    <button class="person chatPick" data-chat="Lucas Mendes" style="width:100%;border:0;background:none;color:inherit;text-align:left"><div class="mini">L</div><div class="who"><div class="name">Lucas Mendes</div><div class="handle">Vamos conversar depois</div></div></button>
+   </div></div>
+   <div class="box" style="margin:0;display:flex;flex-direction:column;min-height:60vh"><div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #263329"><div class="mini" id="chatAvatar">M</div><div><b id="chatTitle">Marina Costa</b><div class="handle">Conversa privada</div></div></div><div id="chatMessages" style="flex:1;padding:15px 0;display:flex;flex-direction:column;gap:9px"><div style="background:#1a241c;border-radius:13px;padding:10px;max-width:80%;align-self:flex-start">Oi! Tudo bem?</div><div style="background:#29451d;border-radius:13px;padding:10px;max-width:80%;align-self:flex-end">Tudo sim! E você?</div></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatText" class="search" maxlength="4000" placeholder="Escreva uma mensagem..." autocomplete="off"><button class="green">Enviar</button></form></div>
+  </div>
+  <p class="notice">Prévia de interface: estas mensagens ficam apenas nesta demonstração. O envio real entre contas será ativado após configurar o Supabase e a autenticação.</p>
+ </div>
+</section>
+
+<script>
+const messagesScreen=document.getElementById('kyproMessages');
+document.querySelectorAll('.nav button').forEach(btn=>{if(btn.textContent.includes('Mensagens'))btn.addEventListener('click',()=>messagesScreen.style.display='block')});
+document.getElementById('closeMessages').onclick=()=>messagesScreen.style.display='none';
+let activeChat='Marina Costa';
+document.querySelectorAll('.chatPick').forEach(btn=>btn.addEventListener('click',()=>{activeChat=btn.dataset.chat;document.getElementById('chatTitle').textContent=activeChat;document.getElementById('chatAvatar').textContent=activeChat[0];document.getElementById('chatMessages').innerHTML='';}));
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatText');const value=input.value.trim();if(!value)return;const bubble=document.createElement('div');bubble.textContent=value;bubble.style.cssText='background:#29451d;border-radius:13px;padding:10px;max-width:80%;align-self:flex-end;overflow-wrap:anywhere';document.getElementById('chatMessages').append(bubble);input.value='';});
+document.getElementById('chatSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.chatPick').forEach(x=>x.style.display=x.dataset.chat.toLowerCase().includes(q)?'flex':'none')});
+</script>
+</body></html>
