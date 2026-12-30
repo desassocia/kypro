@@ -1,0 +1,9 @@
+{
+  "appId": "com.kypro.social",
+  "appName": "KYPRO",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
