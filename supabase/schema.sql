@@ -126,10 +126,14 @@ with check (
   and followed_id <> (select auth.uid())
   and status = 'pending'
 );
+-- Só quem recebeu a solicitação pode aprovar/recusar. O solicitante cancela com DELETE.
+revoke update on public.follows from anon, authenticated;
+grant update (status) on public.follows to authenticated;
 drop policy if exists "follows_manage_participants" on public.follows;
-create policy "follows_manage_participants" on public.follows for update to authenticated
-using (follower_id = (select auth.uid()) or followed_id = (select auth.uid()))
-with check (follower_id = (select auth.uid()) or followed_id = (select auth.uid()));
+drop policy if exists "follows_recipient_respond" on public.follows;
+create policy "follows_recipient_respond" on public.follows for update to authenticated
+using (followed_id = (select auth.uid()) and status = 'pending')
+with check (followed_id = (select auth.uid()) and status in ('accepted','pending'));
 drop policy if exists "follows_delete_participants" on public.follows;
 create policy "follows_delete_participants" on public.follows for delete to authenticated
 using (follower_id = (select auth.uid()) or followed_id = (select auth.uid()));
