@@ -1,13 +1,13 @@
 # KYPRO
 
-Rede social mobile-first com identidade visual preta e verde neon, inspirada em redes de vídeos curtos e comunidades.
+Rede social mobile-first com identidade visual preta e verde neon, misturando feed de fotos e stories no estilo Instagram com descoberta de vídeos curtos no estilo TikTok.
 
 ## Prioridade atual: seguidores e mensagens
 
 - Seguir e deixar de seguir perfis.
 - Contas públicas aceitam seguidores automaticamente.
 - Contas privadas recebem solicitações que o dono pode aprovar ou recusar.
-- Conversas privadas entre duas contas.
+- Conversas privadas entre duas contas.\n- Feed híbrido: publicações, stories e área de vídeos curtos.
 - Mensagens de texto, histórico por conversa e horário da última atividade.
 - Bloqueio de usuários.
 - Controles de privacidade de perfil e de quem pode iniciar conversas.
