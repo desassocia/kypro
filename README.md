@@ -81,3 +81,18 @@ O repositório agora inclui um fluxo do GitHub Actions para empacotar a interfac
 O artefato contém um APK de depuração e fica disponível por 14 dias. Para distribuir publicamente, ainda será necessário configurar assinatura de release e testar em aparelhos reais. O APK empacota a interface atual; ele não transforma as áreas demonstrativas em recursos online automaticamente.
 
 A compilação não precisa de computador do usuário: o GitHub Actions executa o processo na nuvem. O APK só estará disponível depois que a primeira execução do workflow terminar com sucesso.
+
+
+## Painel administrativo separado
+
+O painel fica em `admin/index.html`, fora da interface principal do aplicativo. Ele autentica com o mesmo usuário e senha KYPRO e só retorna dados quando o UUID da conta estiver na allowlist `public.admin_users`.
+
+1. Execute `supabase/admin.sql` depois de `supabase/schema.sql`.
+2. Publique a Edge Function `supabase/functions/admin-panel/index.ts` com o nome `admin-panel`.
+3. Configure no Supabase os segredos `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`. A chave service role deve ficar somente nos segredos da função.
+4. Depois de criar sua conta KYPRO, promova-a no SQL Editor usando o comentário de exemplo em `supabase/admin.sql`, substituindo pelo seu nome de usuário.
+5. Hospede a pasta do projeto e abra `/admin/`.
+
+O painel mostra contagens reais de usuários, relações de seguimento aceitas, publicações e mensagens, além das contas recentes. A contagem de seguidores não é editável e não altera artificialmente os perfis. A autorização é validada no servidor em cada consulta; esconder a página não é considerado segurança.
+
+Ainda é necessário configurar o Supabase, executar os SQLs e publicar as Edge Functions. Sem isso, o painel não consegue consultar dados reais.
