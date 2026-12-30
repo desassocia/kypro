@@ -1,0 +1,18 @@
+{
+  "name": "kypro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KYPRO social network Android wrapper",
+  "scripts": {
+    "build:web": "mkdir -p www && cp index.html www/index.html && cp kypro-config.js www/kypro-config.js",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
