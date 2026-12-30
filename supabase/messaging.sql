@@ -2,6 +2,19 @@
 -- Execute depois de supabase/schema.sql no SQL Editor do Supabase.
 
 -- Contas públicas aceitam seguidores automaticamente; contas privadas ficam pendentes.
+-- A política de INSERT também permite o status 'accepted' gerado pelo trigger para perfis públicos.
+drop policy if exists "follows_request_self" on public.follows;
+create policy "follows_request_self" on public.follows for insert to authenticated
+with check (
+  follower_id = (select auth.uid())
+  and followed_id <> (select auth.uid())
+  and (
+    status = 'pending'
+    or (status = 'accepted' and exists (
+      select 1 from public.profiles p where p.id = followed_id and p.is_private = false
+    ))
+  )
+);
 create or replace function public.kypro_set_follow_status()
 returns trigger language plpgsql security definer set search_path = public
 as $$
