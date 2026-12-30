@@ -96,3 +96,8 @@ O painel fica em `admin/index.html`, fora da interface principal do aplicativo. 
 O painel mostra contagens reais de usuários, relações de seguimento aceitas, publicações e mensagens, além das contas recentes. A contagem de seguidores não é editável e não altera artificialmente os perfis. A autorização é validada no servidor em cada consulta; esconder a página não é considerado segurança.
 
 Ainda é necessário configurar o Supabase, executar os SQLs e publicar as Edge Functions. Sem isso, o painel não consegue consultar dados reais.
+
+
+## Seguidores simulados (testes administrativos)
+
+Para habilitar o recurso de simulação no painel externo, execute `supabase/simulated-followers.sql` no SQL Editor do Supabase e publique novamente a Edge Function `admin-panel`. No painel, informe o @ de uma conta KYPRO e a quantidade desejada (0 a 1.000.000). O valor fica armazenado separadamente das relações reais em `follows`, não cria contas nem seguidores reais e deve ser exibido como **simulado**. A alteração é restrita a administradores autorizados.
