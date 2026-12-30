@@ -16,6 +16,8 @@ Rede social mobile-first com identidade visual preta e verde neon, misturando fe
 ## Arquivos
 
 - `index.html`: interface inicial e prévia visual do feed, seguidores e Direct.
+- `package.json` e `capacitor.config.json`: configuração do aplicativo Android com Capacitor.
+- `.github/workflows/android-apk.yml`: compilação automática do APK de demonstração pelo GitHub Actions.
 - `supabase/schema.sql`: tabelas de perfis, seguidores, publicações e políticas RLS iniciais.
 - `supabase/messaging.sql`: conversas, mensagens, bloqueios, regras de acesso e aceite automático de seguidores de contas públicas.
 - `supabase/features.sql`: stories com expiração de 24 horas e notificações de seguidores, curtidas, comentários e mensagens.
@@ -65,3 +67,17 @@ As políticas SQL ainda precisam ser executadas e testadas em um projeto Supabas
 - O login não exige e-mail do usuário; o Supabase mantém um identificador técnico interno.
 - A interface ainda não usa a sessão autenticada para carregar o feed real. As áreas sociais continuam sendo prévias até a integração completa com o banco.
 - Antes de abrir o cadastro ao público, configure proteção contra abuso/rate limit na função e teste login, cadastro, nomes repetidos e recuperação de acesso.
+
+
+## Gerar o APK Android
+
+O repositório agora inclui um fluxo do GitHub Actions para empacotar a interface em um APK Android usando Capacitor.
+
+1. Abra a aba **Actions** do repositório.
+2. Selecione **Build KYPRO Android APK**.
+3. Toque em **Run workflow** e aguarde a execução.
+4. Quando terminar, abra a execução e baixe o artefato **KYPRO-Android-APK**.
+
+O artefato contém um APK de depuração e fica disponível por 14 dias. Para distribuir publicamente, ainda será necessário configurar assinatura de release e testar em aparelhos reais. O APK empacota a interface atual; ele não transforma as áreas demonstrativas em recursos online automaticamente.
+
+A compilação não precisa de computador do usuário: o GitHub Actions executa o processo na nuvem. O APK só estará disponível depois que a primeira execução do workflow terminar com sucesso.
