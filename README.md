@@ -1,24 +1,36 @@
 # KYPRO
 
-Rede social com identidade visual preta e verde neon.
+Rede social mobile-first com identidade visual preta e verde neon, inspirada em redes de vídeos curtos e comunidades.
 
-## Recursos planejados
-- Perfis, selo de verificação administrado pela equipe e biografia.
-- Seguidores, seguindo e solicitações para contas privadas.
-- Publicações, curtidas e comentários.
-- Preferências de privacidade: conta privada, listas de seguidores/seguindo ocultas, publicações e stories limitados a seguidores e mensagens restritas.
-- Interface responsiva para celular e desktop.
+## Prioridade atual: seguidores e mensagens
 
-## Estrutura
-- `index.html`: primeira interface navegável (prévia local).
-- `supabase/schema.sql`: estrutura inicial do banco e políticas de Row Level Security.
+- Seguir e deixar de seguir perfis.
+- Contas públicas aceitam seguidores automaticamente.
+- Contas privadas recebem solicitações que o dono pode aprovar ou recusar.
+- Conversas privadas entre duas contas.
+- Mensagens de texto, histórico por conversa e horário da última atividade.
+- Bloqueio de usuários.
+- Controles de privacidade de perfil e de quem pode iniciar conversas.
+- Selo de verificação reservado à administração.
 
-## Configuração do backend
-1. Crie um projeto Supabase.
-2. Abra SQL Editor e execute `supabase/schema.sql`.
-3. Configure Supabase Auth (confirmação de e-mail e recuperação de conta).
-4. Conecte o frontend usando a URL do projeto e a chave publishable.
-5. Nunca coloque a chave `service_role` ou qualquer segredo no navegador.
+## Arquivos
 
-## Estado atual
-A interface é uma prévia e ainda não autentica nem sincroniza usuários. As configurações visuais de privacidade ainda não alteram permissões reais até a conexão com Supabase. Antes de publicar, teste as políticas RLS com contas de teste diferentes e revise as regras de seguidores, conteúdo e armazenamento.
+- `index.html`: interface inicial e prévia visual do feed, seguidores e Direct.
+- `supabase/schema.sql`: tabelas de perfis, seguidores, publicações e políticas RLS iniciais.
+- `supabase/messaging.sql`: conversas, mensagens, bloqueios, regras de acesso e aceite automático de seguidores de contas públicas.
+
+## Configurar o backend
+
+1. Crie um projeto no Supabase.
+2. No SQL Editor, execute primeiro `supabase/schema.sql`.
+3. Depois execute `supabase/messaging.sql`.
+4. Em Authentication, habilite cadastro por e-mail e configure a confirmação de e-mail.
+5. Em Database > Publications/Realtime, habilite Realtime para a tabela `messages` se quiser receber novas mensagens ao vivo.
+6. Conecte o frontend ao projeto usando a URL e a chave publishable (anon).
+7. Nunca coloque a chave `service_role`, senha do banco ou qualquer segredo no navegador.
+
+## Estado real do projeto
+
+A interface Direct adicionada neste commit é uma prévia local: as mensagens digitadas nela não são enviadas para outros usuários nem ficam sincronizadas entre dispositivos. O banco já tem a estrutura inicial e políticas de acesso para conversas, mensagens e bloqueios, mas o frontend ainda precisa receber autenticação Supabase e consultas em tempo real antes de virar chat funcional.
+
+As políticas SQL ainda precisam ser executadas e testadas em um projeto Supabase com contas separadas. Antes de abrir ao público, valide RLS, fluxo de solicitação/aceite, bloqueio e privacidade. Não use credenciais administrativas no frontend.
